@@ -1,5 +1,8 @@
 package com.dulceantojo.pasteleria.domain;
 
+import java.util.ArrayList;
+import java.util.List;
+import jakarta.persistence.OneToMany;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Table;
 import jakarta.persistence.Id;
@@ -57,5 +60,8 @@ public class CategoriaPostre {
 
     public void setActivo(Boolean activo) {
         this.activo = activo;
-    }    
+    }   
+    
+    @OneToMany(mappedBy = "categoriaPostre")
+    private List<Postre> postres = new ArrayList<>();    
 }
